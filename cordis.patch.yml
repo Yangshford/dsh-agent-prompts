@@ -1,0 +1,3 @@
+- insert:
+    - id: agent-prompts
+      name: '@yangyuchen/dsh-agent-prompts'
