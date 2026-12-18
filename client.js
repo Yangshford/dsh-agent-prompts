@@ -5,8 +5,11 @@ window.__ModuleLoader__.load({
     factory(require) {
         const React = require('react');
         const { useEffect, useState, useRef } = React;
-        const css = ".dap {\n  --ink: var(--dsw-alias-label-primary, light-dark(#222a30, #eee));\n  --muted: var(--dsw-alias-label-secondary, light-dark(#646970, #b7bec5));\n  --line: color-mix(in srgb, var(--ink) 13%, transparent);\n  --soft: color-mix(in srgb, var(--ink) 4%, transparent);\n  --accent: light-dark(#106e63, #73dec6);\n  --wash: color-mix(in srgb, var(--accent) 11%, transparent);\n  color: var(--ink);\n  font: 13px/1.55 Inter, \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif;\n  container-type: inline-size;\n  max-width: 760px;\n  margin: 0 auto;\n  padding-bottom: 8px;\n  -webkit-app-region: no-drag;\n}\n.dap *, .dap { box-sizing: border-box; }\n.dap h2 { font: inherit; font-size: 20px; font-weight: 650; margin: 0 0 5px; }\n.dap p { color: var(--muted); margin: 0; font-size: 12px; }\n.dap button, .dap select, .dap textarea {\n  font: inherit; color: inherit; cursor: pointer; background: transparent; border: 0; padding: 0; min-width: 0;\n}\n.dap button, .dap strong, .dap-tabs, .dap-actions, .dap-bar, .dap-meta, .dap-pick {\n  display: flex; align-items: center; gap: 7px;\n}\n.dap button { padding: 6px 10px; border-radius: 8px; justify-content: center; white-space: nowrap; transition: background .16s; }\n.dap button:disabled { cursor: default; opacity: .52; }\n.dap button:enabled:hover { background: var(--soft); }\n.dap :is(button,select):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }\n.dap-tabs { margin: 20px 0 16px; border-bottom: 1px solid var(--line); gap: 18px; }\n.dap-tabs button { position: relative; color: var(--muted); padding: 0 3px 11px; border-radius: 0; }\n.dap-tabs button:enabled:hover { color: var(--accent); background: none; }\n.dap-tabs button[aria-pressed=true] { color: var(--accent); font-weight: 600; }\n.dap-tabs button[aria-pressed=true]::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--accent); }\n.dap-tabs i { width: 5px; height: 5px; border-radius: 50%; background: #dc8d26; }\n.dap-pick { gap: 12px; margin: 0 0 12px; }\n.dap-pick label { color: var(--muted); font-size: 12px; }\n.dap-pick select { border-radius: 8px; border: 1px solid var(--line); padding: 7px 9px; flex: 1; text-overflow: ellipsis; }\n.dap option { background: var(--dsw-alias-bg-layer-2, Canvas); }\n.dap .dap-share { color: var(--accent); margin: -2px 0 10px; overflow-wrap: anywhere; }\n.dap-paper, .dap-preview { border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }\n.dap-paper:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--wash); }\n.dap-bar { padding: 5px 9px 5px 15px; border-bottom: 1px solid var(--line); background: var(--soft); gap: 3px; }\n.dap strong { font-size: 13px; font-weight: 600; margin-right: auto; }\n.dap strong svg { color: var(--accent); }\n.dap-bar button { font-size: 12px; padding: 5px 7px; color: var(--accent); gap: 5px; height: 28px; }\n.dap-bar button:last-child { color: var(--muted); }\n.dap textarea, .dap-preview pre {\n  display: block; font: 13px/1.78 \"SFMono-Regular\", Consolas, \"Microsoft YaHei\", monospace;\n  padding: 13px 16px; overflow-wrap: anywhere; white-space: pre-wrap; margin: 0; user-select: text;\n}\n.dap textarea { width: 100%; cursor: text; outline: none; resize: vertical; height: clamp(150px, 29vh, 355px); min-height: 100px; }\n.dap textarea::placeholder { color: var(--muted); opacity: .8; }\n.dap-meta { justify-content: space-between; padding: 4px 16px 9px; font-size: 11px; color: var(--muted); }\n.dap-path { font: 11px/1.6 Consolas, monospace; overflow-wrap: anywhere; margin: 7px 2px; user-select: text; color: var(--muted); }\n.dap-actions { margin: 14px 0 0; }\n.dap-actions span { margin-right: auto; font-size: 12px; color: var(--muted); }\n.dap button.dap-primary { background: #12786b; color: white; font-weight: 550; padding: 7px 17px; }\n.dap button.dap-primary:enabled:hover { background: #0d655b; }\n.dap .dap-note { margin-top: 10px; }\n.dap-error { color: light-dark(#b63831, #ffa39b); overflow-wrap: anywhere; }\n.dap-preview { margin-bottom: 10px; }\n.dap-preview strong { padding: 10px 16px; background: var(--soft); }\n.dap-preview article + article { border-top: 1px solid var(--line); }\n.dap-preview em { font: inherit; font-size: 11px; color: var(--accent); margin-left: auto; }\n.dap-empty { padding: 36px 12px; display: grid; justify-items: center; gap: 10px; color: var(--muted); overflow-wrap: anywhere; }\n@container (max-width: 390px) {\n  .dap-tabs { gap: 10px; }\n  .dap-tabs button { font-size: 12px; gap: 4px; }\n  .dap-tabs svg, .dap-bar button:first-of-type:not(:last-child) svg { display: none; }\n  .dap-actions { flex-wrap: wrap; gap: 4px; }\n  .dap-actions button { padding-inline: 9px; }\n}\n";
+        const css = ".dap {\n  --ink: var(--dsw-alias-label-primary, light-dark(#222a30, #eee));\n  --muted: var(--dsw-alias-label-secondary, light-dark(#646970, #b7bec5));\n  --sub: color-mix(in srgb, var(--ink) 62%, transparent);\n  --line: color-mix(in srgb, var(--ink) 12%, transparent);\n  --soft: color-mix(in srgb, var(--ink) 5%, transparent);\n  --accent: light-dark(#0c7163, #7cdeca);\n  --wash: color-mix(in srgb, var(--accent) 11%, transparent);\n  color: var(--ink);\n  font: 13px/1.55 Inter, \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif;\n  container-type: inline-size;\n  max-width: 760px;\n  margin: 0 auto;\n  padding-bottom: 8px;\n  -webkit-app-region: no-drag;\n}\n.dap *, .dap { box-sizing: border-box; }\n.dap h2 { font: inherit; font-size: 20px; font-weight: 650; margin: 0 0 5px; }\n.dap p { color: var(--muted); margin: 0; font-size: 12px; }\n.dap :is(button, input, textarea) {\n  font: inherit; color: inherit; background: transparent; border: 0; padding: 0; min-width: 0;\n}\n.dap svg { flex: none; }\n.dap button, .dap strong, .dap-tabs, .dap-actions, .dap-bar, .dap-meta,\n.dap-search, .dap-list [role=option], .dap-title, .dap [role=status] {\n  display: flex; align-items: center; gap: 7px;\n}\n.dap button { cursor: pointer; padding: 6px 10px; border-radius: 8px; justify-content: center; white-space: nowrap; transition: background .14s; }\n.dap button:disabled { cursor: default; opacity: .55; }\n.dap button:enabled:hover { background: var(--soft); }\n.dap button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }\n\n.dap-tabs { margin: 20px 0 16px; border-radius: 11px; padding: 4px; background: var(--soft); gap: 4px; }\n.dap-tabs button { flex: 1; color: var(--muted); height: 33px; gap: 8px; }\n.dap-tabs button[aria-pressed=true] {\n  color: var(--ink); font-weight: 600; background: light-dark(white, #49494c);\n  box-shadow: 0 1px 4px #00000014, 0 0 0 1px #00000006;\n}\n.dap-tabs button[aria-pressed=true] svg { color: var(--accent); }\n.dap-tabs i { width: 5px; height: 5px; border-radius: 50%; background: #dc8d26; }\n\n.dap-pick { position: relative; margin: 0 0 16px; }\n.dap .dap-trigger, .dap-list [role=option] {\n  width: 100%; text-align: left; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px;\n}\n.dap .dap-trigger > svg { color: var(--muted); }\n.dap-symbol { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--soft); color: var(--muted); }\n.dap-symbol.dap-group { color: var(--accent); background: var(--wash); }\n.dap-location { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; min-width: 0; flex: 1; }\n.dap-title { gap: 9px; }\n.dap-title b, .dap-dir, .dap-path { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; text-align: left; }\n.dap-title b { font-size: 14px; font-weight: 580; }\n.dap-title small { flex: none; font-size: 11px; border-radius: 5px; color: var(--accent); background: var(--wash); padding: 0 6px; }\n.dap-dir { font-size: 12px; color: var(--sub); }\n.dap-pop {\n  position: absolute; inset: 0 0 auto; z-index: 5; overflow: hidden;\n  border-radius: 13px; border: 1px solid var(--line); background: light-dark(white, #353538);\n  box-shadow: 0 14px 36px #0002, 0 2px 7px #0001;\n}\n.dap-search { color: var(--sub); padding: 9px 10px 9px 16px; gap: 10px; border-bottom: 1px solid var(--line); }\n.dap-search > svg { color: var(--accent); }\n.dap-search input { color: var(--ink); flex: 1; outline: none; font-size: 14px; }\n.dap-search input::placeholder { color: var(--sub); }\n.dap-search span { font-size: 12px; }\n.dap-search button { padding: 6px; }\n.dap-list { position: relative; max-height: clamp(126px, calc(100dvh - 375px), 340px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 6px; }\n.dap-list:empty { display: none; }\n.dap-list [role=option] { cursor: pointer; border: 0; padding: 8px 10px; border-radius: 8px; }\n.dap-list .dap-title b { font-size: 13px; font-weight: 520; }\n.dap-list .dap-symbol { width: 30px; height: 30px; border-radius: 8px; }\n.dap-list .dap-active { background: var(--soft); }\n.dap-list [aria-selected=true] .dap-title b, .dap-list [aria-selected=true] > svg { color: var(--accent); }\n.dap-list .dap-active[aria-selected=true] { background: var(--wash); }\n\n.dap-paper, .dap-preview { border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }\n.dap-paper { background: light-dark(#fff, #262628); }\n.dap-paper:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--wash); }\n.dap-bar { padding: 7px 10px 7px 16px; border-bottom: 1px solid var(--line); background: var(--soft); gap: 3px; }\n.dap strong { font-size: 13px; font-weight: 600; margin-right: auto; }\n.dap strong svg { color: var(--accent); }\n.dap-bar button { font-size: 12px; padding: 5px 7px; color: var(--accent); gap: 5px; height: 28px; }\n.dap-bar button:last-child { color: var(--muted); }\n.dap textarea {\n  display: block; font: 14px/1.85 \"SFMono-Regular\", Consolas, \"Microsoft YaHei\", monospace;\n  padding: 16px 18px; overflow-wrap: anywhere; white-space: pre-wrap; margin: 0; user-select: text;\n  width: 100%; cursor: text; outline: none; resize: vertical; height: clamp(170px, calc(100dvh - 514px), 360px); min-height: 120px; }\n.dap textarea::placeholder { color: var(--sub); }\n.dap-meta { gap: 20px; justify-content: space-between; padding: 6px 16px 12px; font-size: 11px; color: var(--sub); white-space: nowrap; }\n.dap-path { font-family: Consolas, monospace; user-select: text; }\n.dap-actions { margin: 16px 0 0; }\n.dap-actions span { margin-right: auto; font-size: 12px; color: var(--muted); }\n.dap [role=status] svg { color: var(--accent); }\n.dap button.dap-primary { background: light-dark(#12786b,#8ce1cd); color: light-dark(white,#123c36); font-weight: 600; padding: 7px 22px; }\n.dap button.dap-primary:enabled:hover { background: light-dark(#0d655b,#a1efdc); }\n.dap .dap-note { margin-top: 8px; color: var(--sub); }\n.dap-error { color: light-dark(#b63831, #ffa39b); overflow-wrap: anywhere; }\n.dap-preview { margin-bottom: 10px; }\n.dap-body { white-space: pre-wrap; overflow-wrap: anywhere; padding: 15px 18px; line-height: 1.8; user-select: text; }\n.dap-body h4 { font-size: 14px; font-weight: 600; margin: 0 0 5px; }\n.dap-body br { display: block; content: \"\"; margin-top: 12px; }\n.dap-bullet { padding-left: 16px; position: relative; }\n.dap-bullet::before { content: ''; position: absolute; left: 2px; top: .75em; width: 4px; height: 4px; border-radius: 50%; background: var(--sub); }\n.dap-preview strong { padding: 10px 16px; background: var(--soft); }\n.dap-preview article + article { border-top: 1px solid var(--line); }\n.dap-preview em { font: inherit; font-size: 11px; color: var(--accent); margin-left: auto; }\n.dap-empty { padding: 36px 12px; display: grid; justify-items: center; gap: 10px; color: var(--muted); overflow-wrap: anywhere; }\n@container (max-width: 420px) {\n  .dap-tabs { gap: 2px; margin: 15px 0 12px; }\n  .dap-tabs button { font-size: 12px; gap: 4px; padding-inline: 1px; }\n  .dap-tabs svg, .dap-bar button:first-of-type:not(:last-child) svg { display: none; }\n  .dap-actions { flex-wrap: wrap; gap: 4px; }\n  .dap-actions button { padding-inline: 9px; }\n  .dap .dap-trigger, .dap-list [role=option] { padding-inline: 9px; gap: 8px; }\n  .dap-search { gap: 6px; }\n  .dap-meta { gap: 10px; }\n}\n";
         const shapes = {
+            search: 'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
+            chevrons: 'm8 8 4-4 4 4m-8 8 4 4 4-4',
+            close: 'M6 6l12 12M6 18 18 6',
             stack: 'm2 7 10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5',
             global: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z',
             project: 'M3 7V5a1 1 0 0 1 1-1h6l2 3h9v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18',
@@ -26,6 +29,168 @@ window.__ModuleLoader__.load({
         };
         const tabs = [['global', '全局'], ['project', '项目与工作区'], ['preview', '合并预览']];
         const changed = doc => doc && doc.draft !== doc.text;
+        // Keep prompt text inert. Only style headings and list markers outside fences.
+        function PreviewText({ text }) {
+            const blocks = [];
+            let fence = '';
+            for (const line of text.split('\n')) {
+                const marker = line.match(/^ {0,3}([\x60~]{3,})/)?.[1];
+                if (marker && !fence)
+                    fence = marker;
+                else if (fence && marker?.startsWith(fence))
+                    fence = '';
+                const heading = !fence && line.match(/^#{1,6}\s+(.+)$/);
+                const bullet = !fence && line.match(/^[-*+]\s+(.+)$/);
+                const key = blocks.length;
+                if (heading)
+                    blocks.push(React.createElement("h4", { key: key }, heading[1]));
+                else if (bullet)
+                    blocks.push(React.createElement("div", { className: "dap-bullet", key: key }, bullet[1]));
+                else if (line.trim() || fence)
+                    blocks.push(React.createElement("div", { key: key }, line || '\u00a0'));
+                else if (key && blocks.at(-1).type === 'div')
+                    blocks.push(React.createElement("br", { key: key }));
+            }
+            return React.createElement("div", { className: "dap-body" }, blocks);
+        }
+        function workspaceRows(items, projects, id) {
+            const byId = new Map(items.map(w => [w.workspaceId, w]));
+            const grouped = new Set();
+            const rows = [];
+            for (const project of projects) {
+                const members = project.folders.map(key => byId.get(key)).filter(Boolean);
+                if (!members.length)
+                    continue;
+                for (const member of members)
+                    grouped.add(member.workspaceId);
+                rows.push({
+                    id: members[0].workspaceId, title: project.name, count: project.folders.length,
+                    path: project.root || '主目录不可用', selected: project.folders.includes(id),
+                    members,
+                });
+            }
+            for (const w of items) {
+                if (grouped.has(w.workspaceId))
+                    continue;
+                rows.push({ id: w.workspaceId, title: w.title, path: w.path, selected: w.workspaceId === id, members: [w] });
+            }
+            return rows.sort((a, b) => Number(b.selected) - Number(a.selected) || Number(!!b.count) - Number(!!a.count));
+        }
+        function Location({ row, detail = row.path }) {
+            return React.createElement(React.Fragment, null,
+                React.createElement("span", { className: 'dap-symbol' + (row.count ? ' dap-group' : '') },
+                    React.createElement(Icon, { name: row.count ? 'stack' : 'project', size: 18 })),
+                React.createElement("span", { className: "dap-location" },
+                    React.createElement("span", { className: "dap-title" },
+                        React.createElement("b", null, row.title),
+                        row.count && React.createElement("small", null,
+                            row.count,
+                            " \u4E2A\u5DE5\u4F5C\u533A")),
+                    React.createElement("span", { className: "dap-dir", dir: "rtl" },
+                        React.createElement("bdi", { dir: "ltr" }, detail))));
+        }
+        function WorkspacePicker({ rows, disabled, onSelect }) {
+            const [open, setOpen] = useState(false);
+            const [query, setQuery] = useState('');
+            const [cursor, move] = useState(0);
+            const root = useRef(null);
+            const trigger = useRef(null);
+            const input = useRef(null);
+            const list = useRef(null);
+            const uid = React.useId();
+            const key = query.trim().toLowerCase();
+            const matches = [];
+            if (open)
+                for (const row of rows) {
+                    const member = row.members.find(w => (w.title + '\n' + w.path).toLowerCase().includes(key));
+                    if (member || row.title.toLowerCase().includes(key)) {
+                        const detail = key && member && member.path !== row.path ? member.title + ' · ' + member.path : row.path;
+                        matches.push({ row, member, detail });
+                    }
+                }
+            const index = Math.min(cursor, matches.length - 1);
+            function close() {
+                setOpen(false);
+                trigger.current?.focus({ preventScroll: true });
+            }
+            function choose(match) {
+                if (!match)
+                    return;
+                onSelect(match.member?.workspaceId || match.row.id);
+                close();
+            }
+            useEffect(() => {
+                if (!open)
+                    return;
+                const doc = root.current.ownerDocument;
+                const outside = e => { if (!root.current?.contains(e.target))
+                    setOpen(false); };
+                const escape = e => {
+                    if (e.key === 'Escape' && !e.isComposing) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        close();
+                    }
+                };
+                doc.addEventListener('pointerdown', outside, true);
+                doc.defaultView.addEventListener('keydown', escape, true);
+                input.current?.focus({ preventScroll: true });
+                return () => {
+                    doc.removeEventListener('pointerdown', outside, true);
+                    doc.defaultView.removeEventListener('keydown', escape, true);
+                };
+            }, [open]);
+            React.useLayoutEffect(() => {
+                const box = list.current;
+                const option = box?.children[index];
+                if (!option)
+                    return;
+                const top = option.offsetTop;
+                if (top < box.scrollTop)
+                    box.scrollTop = top;
+                else if (top + option.offsetHeight > box.scrollTop + box.clientHeight) {
+                    box.scrollTop = top + option.offsetHeight - box.clientHeight;
+                }
+            }, [open, index, query]);
+            const current = rows.find(row => row.selected) || rows[0];
+            if (!current)
+                return null;
+            return React.createElement("div", { className: "dap-pick", ref: root, onBlur: e => {
+                    if (e.relatedTarget && !root.current.contains(e.relatedTarget))
+                        setOpen(false);
+                } },
+                React.createElement("button", { className: "dap-trigger", ref: trigger, "aria-label": "\u5207\u6362\u9879\u76EE\u6216\u5DE5\u4F5C\u533A", disabled: disabled, "aria-haspopup": "listbox", "aria-expanded": open, title: current.title + '\n' + current.path, onClick: () => { setQuery(''); move(0); setOpen(true); } },
+                    React.createElement(Location, { row: current }),
+                    React.createElement(Icon, { name: "chevrons", size: 17 })),
+                open && React.createElement("div", { className: "dap-pop" },
+                    React.createElement("div", { className: "dap-search" },
+                        React.createElement(Icon, { name: "search", size: 18 }),
+                        React.createElement("input", { ref: input, role: "combobox", "aria-label": "\u641C\u7D22\u9879\u76EE\u6216\u5DE5\u4F5C\u533A", placeholder: "\u641C\u7D22\u9879\u76EE\u3001\u5DE5\u4F5C\u533A\u6216\u8DEF\u5F84", value: query, autoComplete: "off", "aria-autocomplete": "list", "aria-expanded": "true", "aria-controls": uid, "aria-activedescendant": index >= 0 ? uid + '-' + index : undefined, onChange: e => { setQuery(e.target.value); move(0); list.current.scrollTop = 0; }, onKeyDown: e => {
+                                if (e.nativeEvent.isComposing)
+                                    return;
+                                if (e.key === 'Tab') {
+                                    setOpen(false);
+                                    return;
+                                }
+                                if (!['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key))
+                                    return;
+                                e.preventDefault();
+                                e.stopPropagation();
+                                if (e.key === 'Enter')
+                                    choose(matches[index]);
+                                else if (matches.length)
+                                    move((index + (e.key === 'ArrowDown' ? 1 : -1) + matches.length) % matches.length);
+                            } }),
+                        React.createElement("span", null,
+                            matches.length,
+                            " \u9879"),
+                        React.createElement("button", { "aria-label": "\u5173\u95ED\u9009\u62E9\u5668", tabIndex: -1, onClick: close },
+                            React.createElement(Icon, { name: "close" }))),
+                    React.createElement("div", { className: "dap-list", role: "listbox", "aria-label": "\u9879\u76EE\u4E0E\u5DE5\u4F5C\u533A", id: uid, ref: list }, matches.map((match, i) => React.createElement("div", { role: "option", id: uid + '-' + i, key: match.row.id, "aria-selected": match.row.selected, title: match.row.title + '\n' + match.detail, className: index === i ? 'dap-active' : '', onMouseMove: () => move(i), onMouseDown: e => e.preventDefault(), onClick: () => choose(match) },
+                        React.createElement(Location, { row: match.row, detail: match.detail }),
+                        match.row.selected && React.createElement(Icon, { name: "check", size: 17 })))),
+                    !matches.length && React.createElement("div", { className: "dap-empty", role: "status" }, "\u672A\u627E\u5230\u5339\u914D\u9879\uFF0C\u8BF7\u6362\u4E2A\u5173\u952E\u8BCD\u3002")));
+        }
         return {
             inject: ['slots', 'connection'],
             apply(ctx) {
@@ -41,8 +206,18 @@ window.__ModuleLoader__.load({
                 function Settings({ useWorkspaces, useSessions }) {
                     const items = useWorkspaces(s => s.items);
                     const cwd = useSessions(s => Object.values(s.byId).find(row => row.retainedBy?.mainView)?.cwd);
+                    const [projects, setProjects] = useState([]);
+                    const workspacesKey = JSON.stringify(items.map(w => w.workspaceId));
+                    useEffect(() => {
+                        let live = true;
+                        call('projects', {}).then(value => { if (live)
+                            setProjects(value); }, () => { if (live)
+                            setProjects([]); });
+                        return () => { live = false; };
+                    }, [workspacesKey]);
                     const [choice, select] = useState('');
                     const id = (items.find(w => w.workspaceId === choice) || items.find(w => w.path === cwd) || items[0])?.workspaceId;
+                    const rows = React.useMemo(() => workspaceRows(items, projects, id), [items, projects, id]);
                     const [tab, switchTab] = useState('global');
                     const [docs, setDocs] = useState({});
                     const [busy, setBusy] = useState(false);
@@ -121,23 +296,12 @@ window.__ModuleLoader__.load({
                     return React.createElement("section", { className: "dap" },
                         React.createElement("style", null, css),
                         React.createElement("h2", null, "\u667A\u80FD\u4F53\u63D0\u793A\u8BCD"),
-                        React.createElement("p", null, "\u5168\u5C40\u89C4\u5219\u9002\u7528\u4E8E\u6240\u6709\u4F1A\u8BDD\u3002\u9879\u76EE\u89C4\u5219\u5728\u6B64\u57FA\u7840\u4E0A\u8865\u5145\uFF0C\u51B2\u7A81\u65F6\u4F18\u5148\u3002"),
+                        React.createElement("p", null, "\u5168\u5C40\u89C4\u5219\u9002\u7528\u4E8E\u6240\u6709\u4F1A\u8BDD\uFF0C\u51B2\u7A81\u65F6\u4F18\u5148\u4F7F\u7528\u9879\u76EE\u89C4\u5219\u3002"),
                         React.createElement("div", { className: "dap-tabs" }, tabs.map(([key, label]) => React.createElement("button", { key: key, disabled: busy, "aria-pressed": tab === key, onClick: () => { reset(); switchTab(key); } },
                             React.createElement(Icon, { name: key }),
                             label,
                             changed(docs[key]) && React.createElement("i", { title: "\u6709\u672A\u4FDD\u5B58\u7684\u4FEE\u6539" })))),
-                        local && id && React.createElement("div", { className: "dap-pick" },
-                            React.createElement("label", { htmlFor: "dap-workspace" }, "\u5DE5\u4F5C\u533A"),
-                            React.createElement("select", { id: "dap-workspace", value: id, disabled: busy, onChange: e => { reset(); select(e.target.value); } }, items.map(w => React.createElement("option", { key: w.workspaceId, value: w.workspaceId },
-                                w.title,
-                                " \u00B7 ",
-                                w.path)))),
-                        local && docs.project?.project && React.createElement("p", { className: "dap-share" },
-                            "\u300C",
-                            docs.project.title,
-                            "\u300D\u7684 ",
-                            docs.project.count,
-                            " \u4E2A\u5DE5\u4F5C\u533A\u5171\u7528\u4E3B\u76EE\u5F55\u4E0B\u7684\u89C4\u5219\u3002"),
+                        local && id && React.createElement(WorkspacePicker, { rows: rows, disabled: busy, onSelect: value => { reset(); select(value); } }),
                         preview ? React.createElement(React.Fragment, null,
                             React.createElement("div", { className: "dap-preview" }, ['global', 'project'].map((key, index) => {
                                 const layer = docs[key];
@@ -148,7 +312,7 @@ window.__ModuleLoader__.load({
                                         " \u00B7 ",
                                         index ? 'project.md' : 'AGENTS.md',
                                         changed(layer) && React.createElement("em", null, "\u8349\u7A3F")),
-                                    React.createElement("pre", null, layer?.loadError || layer?.draft?.trim() || (index && !id ? '未选择工作区' : layer ? '未设置规则' : '读取中…')));
+                                    React.createElement(PreviewText, { text: layer?.loadError || layer?.draft?.trim() || (index && !id ? '未选择工作区' : layer ? '未设置规则' : '读取中…') }));
                             })),
                             React.createElement("p", null, "\u9884\u89C8\u5305\u542B\u672C\u9875\u8349\u7A3F\u3002\u4FDD\u5B58\u540E\u751F\u6548\uFF0CDSH \u53E6\u884C\u52A0\u8F7D\u7684\u5176\u4ED6\u6307\u4EE4\u6587\u4EF6\u672A\u5217\u51FA\u3002")) : local && !id ? React.createElement("div", { className: "dap-empty" },
                             React.createElement(Icon, { name: "project", size: 26 }),
@@ -176,21 +340,21 @@ window.__ModuleLoader__.load({
                                                     }
                                                 } }),
                                             React.createElement("div", { className: "dap-meta" },
-                                                React.createElement("span", null, "Markdown"),
+                                                React.createElement("span", { className: "dap-path", title: doc.path, dir: "rtl" },
+                                                    React.createElement("bdi", { dir: "ltr" }, doc.path)),
                                                 React.createElement("span", { className: bytes > 65536 ? 'dap-error' : '' }, bytes > 65536 ? '超出 64 KiB 限制' : Array.from(doc.draft).length + ' 字符'))),
-                                        React.createElement("div", { className: "dap-path", title: doc.path }, doc.path),
                                         error && React.createElement("div", { role: "alert", className: "dap-error" }, error),
                                         React.createElement("div", { className: "dap-actions" }, confirm ? React.createElement(React.Fragment, null,
                                             React.createElement("span", null, "\u653E\u5F03\u5F53\u524D\u8349\u7A3F\uFF1F"),
                                             React.createElement("button", { onClick: reset }, "\u53D6\u6D88"),
                                             React.createElement("button", { className: "dap-primary", onClick: reload }, "\u653E\u5F03\u5E76\u91CD\u8BFB")) :
                                             React.createElement(React.Fragment, null,
-                                                React.createElement("span", { role: "status" }, busy ? '处理中…' : dirty ? '未保存' : status || (doc.exists ? '已与磁盘同步' : '首次保存时创建文件')),
+                                                React.createElement("span", { role: "status" },
+                                                    !dirty && doc.exists && !busy && React.createElement(Icon, { name: "check", size: 15 }),
+                                                    busy ? '处理中…' : dirty ? '未保存' : status || (doc.exists ? '已保存' : '首次保存时创建文件')),
                                                 dirty && React.createElement("button", { disabled: busy, onClick: () => edit(doc.text) }, "\u64A4\u9500\u4FEE\u6539"),
-                                                React.createElement("button", { className: "dap-primary", disabled: !dirty || busy || bytes > 65536, onClick: save, title: "Ctrl / \u2318 + S" },
-                                                    React.createElement(Icon, { name: "check" }),
-                                                    "\u4FDD\u5B58"))),
-                                        React.createElement("p", { className: "dap-note" }, local ? '下次请求时加载。清空并保存可停用项目规则。' : '由 DSH 原生加载。修改后请新建会话，确保使用最新规则。')));
+                                                React.createElement("button", { className: "dap-primary", disabled: !dirty || busy || bytes > 65536, onClick: save, title: "Ctrl / \u2318 + S" }, "\u4FDD\u5B58"))),
+                                        React.createElement("p", { className: "dap-note" }, local ? '下次请求时生效，清空并保存可停用项目规则。' : '保存后新建会话，即可使用最新的全局规则。')));
                 }
                 for (const [slot, component] of [
                     ['settings.section', Settings], ['settings.section.icon', ({ size }) => React.createElement(Icon, { name: "stack", size: size })],

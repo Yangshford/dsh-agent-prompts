@@ -33,6 +33,20 @@ export function apply(ctx) {
     try {
       if (peer?.principal?.kind !== 'owner') throw Error('仅宿主所有者可管理提示词。')
       signal.throwIfAborted()
+      if (method === 'projects') {
+        const service = ctx.get('projectWorkspace')
+        const projects = []
+        const seen = new Set()
+        if (service) for (const { id } of ctx.workspaceRegistry.list()) {
+          if (seen.has(id)) continue
+          const project = service.resolve(id)
+          if (!project) continue
+          const { name, primary, folders, root } = project
+          projects.push({ name, primary, folders, root })
+          for (const member of folders) seen.add(member)
+        }
+        return { ok: true, value: projects }
+      }
       if (method === 'read') return { ok: true, value: await readDocument(target(ctx, payload.id)) }
       if (method !== 'save') throw Error('未知操作')
       const write = tail.then(() => {

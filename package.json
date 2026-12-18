@@ -1,8 +1,11 @@
 {
   "name": "@yangyuchen/dsh-agent-prompts",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Edit DSH's global AGENTS.md and apply project.md per local project or workspace.",
-  "repository": { "type": "git", "url": "git+https://github.com/Yangshford/dsh-agent-prompts.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yangshford/dsh-agent-prompts.git"
+  },
   "type": "module",
   "main": "./index.js",
   "exports": {
@@ -12,13 +15,30 @@
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json"
   },
-  "files": ["index.js", "files.js", "client.js", "icon.svg", "locale", "cordis.patch.yml"],
-  "engines": { "dsh": ">=0.3.0-rc.1 <0.4.0", "node": ">=22" },
-  "scripts": { "build": "node build.cjs", "test": "node --test test/*.test.js" },
-  "devDependencies": { "typescript": "6.0.3" },
+  "files": [
+    "index.js",
+    "files.js",
+    "client.js",
+    "icon.svg",
+    "locale",
+    "cordis.patch.yml"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0",
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
+  },
   "dsh": {
     "manifestVersion": 1,
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "immediately": true,

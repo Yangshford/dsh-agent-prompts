@@ -10,6 +10,13 @@ exports.apply = async ctx => {
   const cwd = join(home, 'atlas')
   await ctx.workspaceRegistry.create(cwd, 'Atlas')
   await ctx.workspaceRegistry.create(join(home, 'notes'), 'Notes')
+  const examples = ['产品设计', 'Design System', '文档中心', 'Web Console', 'API Gateway', '周报', '应用商店',
+    'Task Runner', '移动端', 'Library', 'Playground', '数据看板', '新项目', '实验室', 'Shared', 'Shared']
+  for (const [i, title] of examples.entries()) {
+    const path = join(home, 'workspaces', i === 14 ? 'client-apps/mobile/packages/shared-components/design-system/common' : 'studio', title)
+    fs.mkdirSync(path, { recursive: true })
+    await ctx.workspaceRegistry.create(path, title)
+  }
   ctx.effect(() => {
     const timer = setInterval(() => {
       if (!fs.existsSync(join(home, 'check'))) return
